@@ -33,6 +33,11 @@
 归档快照不随上游更新，也不会被自动执行；恢复和校验见[长期可用性说明](docs/DURABILITY.md)。
 维护者还在 OneDrive 和工作区保留了同一批快照与校验值的离线副本。
 
+每周一 UTC 03:41（北京时间 11:41），[上游更新检查工作流](.github/workflows/check-upstream-updates.yml)
+会对比每个 `upstream_ref` 分支的最新提交与目录固定提交。发现新提交时，它会创建或更新带
+`upstream-updates` 标签的 Issue，列出提交数、比较链接、最近提交和许可证相关文件变动；
+它**不会自动修改固定提交、同步 fork、更新快照或运行上游代码**。也可以在 Actions 页面手动触发。
+
 ## 状态与来源
 
 | 状态 | 含义 |
@@ -118,6 +123,12 @@ python scripts/validate_catalog.py --check-remote
 
 最后一条需要联网，用于确认上游仓库仍公开、未归档，自有 fork 仍以它为 parent，并且两边的固定提交都可见；不会安装或执行第三方代码。
 可设置 `GITHUB_TOKEN` 提高 GitHub API 配额。
+
+想在本机预览上游更新报告而不创建 Issue，可在设置 `GITHUB_TOKEN` 后运行：
+
+```powershell
+python scripts/check_upstream_updates.py --dry-run
+```
 
 修改目录数据后，运行 `python scripts/render_catalog.py` 重新生成这个区域，再运行：
 

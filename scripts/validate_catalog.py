@@ -39,6 +39,7 @@ REQUIRED_FIELDS = (
     "id",
     "name",
     "upstream",
+    "upstream_ref",
     "mirror",
     "snapshot",
     "category",
@@ -108,6 +109,7 @@ def validate_document(document: dict) -> list[str]:
             "id",
             "name",
             "upstream",
+            "upstream_ref",
             "mirror",
             "snapshot",
             "category",
@@ -145,6 +147,12 @@ def validate_document(document: dict) -> list[str]:
                 seen_upstreams.add(upstream)
         except ValueError as exc:
             errors.append(f"{label}: upstream: {exc}")
+
+        upstream_ref = server.get("upstream_ref")
+        if isinstance(upstream_ref, str) and not re.fullmatch(
+            r"[A-Za-z0-9._/-]+", upstream_ref
+        ):
+            errors.append(f"{label}: upstream_ref must be a branch name without whitespace")
 
         if isinstance(upstream, str):
             mirror = server.get("mirror")

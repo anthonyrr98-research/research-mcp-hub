@@ -47,3 +47,6 @@ python verify_snapshots.py --dir snapshot-2026-12-20
 - 更新固定提交时，同时更新 hub 的 `upstream_commit`、同步自有 fork、生成新快照并重新计算 SHA-256。
 - fork 可滞后于上游更新，但应保留已收录的固定提交；上游被删除或改私有时不删除自己的 fork 或旧快照。
 - 归档仓库的 `README.md`、`snapshots.toml`、`SHA256SUMS` 与 `verify_snapshots.py` 由维护者生成；不自动执行上游代码。
+- `.github/workflows/check-upstream-updates.yml` 每周一 UTC 03:41 运行并支持手动触发：
+  它把各条目 `upstream_ref` 的最新提交与 `upstream_commit` 比较，有变化时创建或更新
+  `upstream-updates` Issue。Issue 仅作提示，**不会自动修改目录、fork 或快照**；维护者审核后再按上面的流程更新。

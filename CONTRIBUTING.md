@@ -33,6 +33,7 @@
 | `id` | 唯一的小写 slug，只含字母、数字和连字符。通常取上游仓库名；如果不同所有者有同名仓库，使用可区分的后缀，例如 `zotero-mcp-plugin`。 |
 | `name` | 上游项目的显示名。 |
 | `upstream` | 规范的上游地址：`https://github.com/<owner>/<repo>`；应指向主仓库而不是 fork。 |
+| `upstream_ref` | 固定提交所在的上游分支名，例如 `main` 或 `MS-MCP`；每周更新检查以该分支的最新提交作对比。 |
 | `mirror` | `https://github.com/Anthonyrr98/<id>`：维护者账号下的 fork 镜像，保留上游历史并包含固定提交。 |
 | `snapshot` | 固定提交源码快照在 `research-mcp-archive` Release 资产中的下载 URL。 |
 | `category` | `literature`、`materials-and-chemistry`、`life-sciences` 或 `data-and-computing`。 |
