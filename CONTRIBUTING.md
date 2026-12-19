@@ -10,6 +10,8 @@
 - 项目应面向科研工作，并提供可公开访问的源码仓库；只提到 MCP 的通用工具不收录。
 - 许可证必须清晰。没有许可证或许可证无法确认的项目不登记。
 - 必须记录上游 `LICENSE` 的结论、固定提交和核对日期；直接链接上游，不在本仓库复制第三方源码或数据。
+- 每个收录条目必须同时有维护者自己的 fork 镜像和固定提交源码快照，不能只加目录链接；操作规则见
+  [docs/DURABILITY.md](docs/DURABILITY.md)。
 - 只有真正执行过并保留测试记录时才使用 `tested`；不能把上游自称通过测试写成本目录的 `tested`。
 - 不要提交 API key、Cookie、许可证文件、私有数据，也不要让 CI 安装或运行未经审查的上游脚本。
 - 上游作者或权利人要求纠正或移除条目时，请先隐藏争议内容再核实。
@@ -31,6 +33,8 @@
 | `id` | 唯一的小写 slug，只含字母、数字和连字符。通常取上游仓库名；如果不同所有者有同名仓库，使用可区分的后缀，例如 `zotero-mcp-plugin`。 |
 | `name` | 上游项目的显示名。 |
 | `upstream` | 规范的上游地址：`https://github.com/<owner>/<repo>`；应指向主仓库而不是 fork。 |
+| `mirror` | `https://github.com/Anthonyrr98/<id>`：维护者账号下的 fork 镜像，保留上游历史并包含固定提交。 |
+| `snapshot` | 固定提交源码快照在 `research-mcp-archive` Release 资产中的下载 URL。 |
 | `category` | `literature`、`materials-and-chemistry`、`life-sciences` 或 `data-and-computing`。 |
 | `summary` | 一句话说明科研能力和输出；不要写成营销文案。 |
 | `language` | 上游主要实现语言，可包含次要语言。 |

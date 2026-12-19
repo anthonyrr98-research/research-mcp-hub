@@ -39,6 +39,8 @@ REQUIRED_FIELDS = (
     "id",
     "name",
     "upstream",
+    "mirror",
+    "snapshot",
     "category",
     "summary",
     "language",
@@ -106,6 +108,8 @@ def validate_document(document: dict) -> list[str]:
             "id",
             "name",
             "upstream",
+            "mirror",
+            "snapshot",
             "category",
             "summary",
             "language",
@@ -141,6 +145,27 @@ def validate_document(document: dict) -> list[str]:
                 seen_upstreams.add(upstream)
         except ValueError as exc:
             errors.append(f"{label}: upstream: {exc}")
+
+        if isinstance(upstream, str):
+            mirror = server.get("mirror")
+            if isinstance(mirror, str):
+                try:
+                    mirror_owner, mirror_repo = upstream_repo(mirror)
+                    if mirror_owner != "Anthonyrr98":
+                        errors.append(f"{label}: mirror must be under the Anthonyrr98 GitHub account")
+                    if isinstance(server_id, str) and mirror_repo != server_id:
+                        errors.append(f"{label}: mirror repository name must equal id")
+                except ValueError as exc:
+                    errors.append(f"{label}: mirror: {exc}")
+
+            snapshot = server.get("snapshot")
+            snapshot_prefix = (
+                "https://github.com/Anthonyrr98/research-mcp-archive/releases/download/"
+            )
+            if isinstance(snapshot, str) and not snapshot.startswith(snapshot_prefix):
+                errors.append(
+                    f"{label}: snapshot must point into the research-mcp-archive release assets"
+                )
 
         if server.get("category") not in CATEGORY_ORDER:
             errors.append(f"{label}: category must be one of {', '.join(CATEGORY_ORDER)}")
@@ -230,7 +255,7 @@ def _github_get(path: str, token: str | None) -> dict:
 
 
 def validate_remote(servers: list[dict], token: str | None = None) -> list[str]:
-    """Confirm each upstream repo is live, not archived, and the pinned commit exists."""
+    """Confirm upstreams, own mirror forks and pinned commits exist."""
     errors: list[str] = []
     for server in servers:
         owner, repo = upstream_repo(server["upstream"])
@@ -252,6 +277,36 @@ def validate_remote(servers: list[dict], token: str | None = None) -> list[str]:
                 print(f"  ok {full_name} @ {server['upstream_commit'][:7]}")
         except (RuntimeError, ValueError) as exc:
             errors.append(f"{full_name}: {exc}")
+
+        try:
+            mirror_owner, mirror_repo = upstream_repo(server["mirror"])
+            mirror_full_name = f"{mirror_owner}/{mirror_repo}"
+            mirror_metadata = _github_get(
+                f"/repos/{mirror_owner}/{mirror_repo}", token
+            )
+            if mirror_metadata.get("full_name", "").lower() != mirror_full_name.lower():
+                errors.append(f"{mirror_full_name}: GitHub returned an unexpected mirror repository")
+            if not mirror_metadata.get("fork"):
+                errors.append(f"{mirror_full_name}: mirror is not a GitHub fork")
+            parent = mirror_metadata.get("parent") or {}
+            parent_name = parent.get("full_name", "")
+            if parent_name.lower() != full_name.lower():
+                errors.append(
+                    f"{mirror_full_name}: mirror parent is {parent_name or 'missing'}, "
+                    f"expected {full_name}"
+                )
+            mirror_commit = _github_get(
+                f"/repos/{mirror_owner}/{mirror_repo}/commits/{server['upstream_commit']}",
+                token,
+            )
+            if mirror_commit.get("sha") != server["upstream_commit"]:
+                errors.append(f"{mirror_full_name}: mirror does not expose the pinned commit")
+            else:
+                print(
+                    f"  ok mirror {mirror_full_name} @ {server['upstream_commit'][:7]}"
+                )
+        except (RuntimeError, ValueError) as exc:
+            errors.append(f"{full_name} mirror: {exc}")
     return errors
 
 
@@ -280,7 +335,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"OK: {len(servers)} catalog entries are valid.")
 
     if args.check_remote:
-        print("Checking upstream repositories and pinned commits on GitHub...")
+        print("Checking upstream repositories, mirror forks and pinned commits on GitHub...")
         remote_errors = validate_remote(
             servers, token=os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
         )
@@ -289,7 +344,7 @@ def main(argv: list[str] | None = None) -> int:
             for error in remote_errors:
                 print(f"  - {error}", file=sys.stderr)
             return 1
-        print("OK: all upstream repositories and pinned commits are reachable.")
+        print("OK: all upstream repositories, mirror forks and pinned commits are reachable.")
     return 0
 
 

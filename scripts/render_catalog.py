@@ -83,7 +83,8 @@ def render_catalog(servers: list[dict]) -> str:
                 f"{_cell(server['summary'])}<br>"
                 f"<sub>{_cell(server['language'])} · "
                 f"{_cell(' / '.join(server['transports']))} · "
-                f"[commit `{server['upstream_commit'][:7]}`]({commit_url})</sub>"
+                f"[commit `{server['upstream_commit'][:7]}`]({commit_url}) · "
+                f"[镜像]({server['mirror']}) · [源码快照]({server['snapshot']})</sub>"
             )
             quickstart = f"`{_cell(server['quickstart'])}`"
             notes = _cell(server["requirements"]) + "<br>" + _cell(server["cautions"])

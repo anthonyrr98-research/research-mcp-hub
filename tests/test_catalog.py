@@ -43,6 +43,18 @@ class CatalogTests(unittest.TestCase):
         errors = validate_document(broken)
         self.assertTrue(any("unknown field 'licence'" in error for error in errors))
 
+    def test_missing_mirror_is_rejected(self) -> None:
+        broken = copy.deepcopy(self.document)
+        del broken["servers"][0]["mirror"]
+        errors = validate_document(broken)
+        self.assertTrue(any("missing required field 'mirror'" in error for error in errors))
+
+    def test_snapshot_must_point_to_archive_release(self) -> None:
+        broken = copy.deepcopy(self.document)
+        broken["servers"][0]["snapshot"] = "https://example.com/not-an-archive.tar.gz"
+        errors = validate_document(broken)
+        self.assertTrue(any("snapshot must point into" in error for error in errors))
+
     def test_starred_entry_requires_starred_at(self) -> None:
         broken = copy.deepcopy(self.document)
         del broken["servers"][0]["starred_at"]
