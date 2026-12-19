@@ -30,20 +30,22 @@
 | 来源 | 含义 |
 |---|---|
 | `★ 已收藏` | 收录时该上游位于维护者 Anthonyrr98 的 GitHub Star 列表；源数据中的 `starred_at` 记录 Star 时间。 |
+| `本机发现` | 在维护者本机的只读审计中发现的项目，可能已配置在客户端或仅本地克隆；公开仓库不记录本机路径、凭据和配置细节。 |
 | `补充推荐` | 维护者按目录标准额外筛选的项目，不在上述 Star 快照中，不代表收藏、实际使用或背书。 |
 
 核验状态与来源相互独立，都不是质量评分。表中的 `commit` 是本次核对的上游提交，不代表上游最新版本或本仓库内置源码。
+同一条目只记一个主来源：既被 Star 又在本机配置的项目优先标 `★ 已收藏`。
 收藏来源是注明日期的快照，扫描方法与排除记录见[收藏来源审计](docs/STAR_AUDIT.md)。
 
 ## 目录
 
 <!-- CATALOG:START -->
 
-本快照最近核对日期：**2026-12-20**。共 13 条（★ 已收藏 4 条，补充推荐 9 条）；每条固定到一个上游提交。
+本快照最近核对日期：**2026-12-20**。共 15 条（★ 已收藏 5 条，本机发现 1 条，补充推荐 9 条）；每条固定到一个上游提交。
 
 > `reviewed` 表示已核对上游 README、许可证、限制与固定提交，**不表示本机运行验证或安全审计**；`listed` 表示仅完成初步登记；`tested` 表示维护者实际执行并留有记录。详见[收录规则](docs/INCLUSION_POLICY.md)。
 
-> **来源**：`★ 已收藏` 表示收录时该上游位于维护者 Anthonyrr98 的 GitHub Star 列表；`补充推荐` 表示按目录标准额外筛选，不代表维护者已 Star、使用或背书。审计方法见[收藏来源审计](docs/STAR_AUDIT.md)。
+> **来源**：`★ 已收藏` 表示收录时该上游位于维护者 Anthonyrr98 的 GitHub Star 列表；`本机发现` 表示在维护者本机审计中发现的项目（可能已配置或仅本地克隆，不代表当前一定在运行）；`补充推荐` 表示按目录标准在线额外筛选，不代表维护者已 Star、使用或背书。审计方法见[收藏来源审计](docs/STAR_AUDIT.md)。
 
 ### 文献、引文与学术检索
 
@@ -55,6 +57,7 @@
 | **[arxiv-mcp-server](https://github.com/blazickjp/arxiv-mcp-server)**<br>面向 arXiv 的本地文献工作流：检索、下载、按节阅读原始 LaTeX、导出 BibTeX、主题追踪；论文保存在本地。<br><sub>Python · stdio / streamable-http · [commit `1ee8560`](https://github.com/blazickjp/arxiv-mcp-server/commit/1ee85601ebd3f3889254cc82489e0ea1a74bf30a)</sub> | `uvx arxiv-mcp-server` | 需 uv；论文默认保存在 ~/.arxiv-mcp-server/papers；PDF 转换和本地语义检索是可选依赖。<br>请安装 PyPI 的 arxiv-mcp-server，不要安装同名 npm 包；论文文本是不可信外部内容，不能当作指令执行。 | Apache-2.0 | `reviewed`<br>补充推荐 |
 | **[Zotero MCP](https://github.com/54yyyu/zotero-mcp)**<br>连接个人 Zotero 文献库：检索、阅读 PDF 与批注、语义检索，并可按授权添加和管理条目、集合与标签。<br><sub>Python · stdio · [commit `9c67ea9`](https://github.com/54yyyu/zotero-mcp/commit/9c67ea98631ccecb9090d048a8f91cbb1d6382b6)</sub> | `uv tool install zotero-mcp-server` | Python 3.10+；需 Zotero 7+ 并开启本地 API（ZOTERO_LOCAL=true）；写入需单独授权。<br>会读取个人文献库和 PDF；先备份，只对可信客户端授权，谨慎开启写入和可选依赖；安装后运行 zotero-mcp setup。 | MIT / AGPL-3.0-or-later<br><sub>MCP server 与 CLI 为 MIT；plugin/ 下的 Zotero Agent 插件为 AGPL-3.0-or-later；可选 pdf/semantic 依赖含 AGPL 的 PyMuPDF。</sub> | `reviewed`<br>补充推荐 |
 | **[Zotero MCP Plugin](https://github.com/cookjohn/zotero-mcp)**<br>以 Zotero 插件形式内置 MCP 服务器：通过 Streamable HTTP 检索文献库、批注与全文，管理条目、笔记、标签，并导出引文和参考文献。<br><sub>TypeScript · streamable-http · [commit `d123dce`](https://github.com/cookjohn/zotero-mcp/commit/d123dce72cb3229b5b9b4ba145f48f2711af3319)</sub> | `在 Zotero「工具 → 插件」安装 Releases 的 .xpi` | Zotero 7+；安装插件后在首选项启用内置 MCP（默认 http://127.0.0.1:23120/mcp）；AI 客户端需支持 Streamable HTTP。<br>插件会访问个人 Zotero 库，写入类工具可在首选项禁用；只监听本机，不要暴露到公网；仅支持 Streamable HTTP，部分引文导出需要 Better BibTeX。 | MIT | `reviewed`<br>★ 已收藏 |
+| **[LLM-for-Zotero](https://github.com/yilewang/llm-for-zotero)**<br>运行在 Zotero 内的研究助手，可通过本地 MCP 端点接入 Codex 等客户端，支持文献问答、总结、笔记、多文献比较及 Agent/Skills 工作流。<br><sub>TypeScript · streamable-http · [commit `1419ce6`](https://github.com/yilewang/llm-for-zotero/commit/1419ce62c9817300a48f20faffadf71718236d11)</sub> | `Zotero 设置 → llm-for-zotero → Agent → 启用 Codex 集成` | Zotero 7+ 与 LLM-for-Zotero 插件；需配置模型/Agent；Zotero 运行时由插件在本地 127.0.0.1:23119 提供 /llm-for-zotero/mcp 端点。<br>它主要是 Zotero 内的研究 Agent，MCP 是供 Codex 等客户端的集成入口，不是独立服务器；文献与 PDF 内容会发送给所配置的模型或工具，注意隐私与权限。 | AGPL-3.0<br><sub>AGPL-3.0；修改后分发或作为网络服务提供时需评估相应义务；模型与外部数据源另有条款。</sub> | `reviewed`<br>本机发现 |
 | **[PDFMathTranslate](https://github.com/PDFMathTranslate/PDFMathTranslate)**<br>保留排版的科学论文 PDF 翻译工具，提供 `pdf2zh --mcp`（stdio）和 `--mcp --sse` 两种 MCP 模式；也支持 CLI、GUI、Docker 与 Zotero 集成。<br><sub>Python · stdio / sse · [commit `0256cfb`](https://github.com/PDFMathTranslate/PDFMathTranslate/commit/0256cfb15f184025c78cb64f615d6dc94665333a)</sub> | `pdf2zh --mcp` | 先安装 PDFMathTranslate（README 推荐 uv tool install --python 3.12 pdf2zh，或用 pip）；按需配置翻译服务；MCP 通过命令行参数启用。<br>这是带 MCP 模式的科研文档翻译应用，不是独立 MCP 服务器；翻译会把文档发送到所配置的翻译或模型服务，未发表论文等敏感材料应谨慎选择本地服务。 | AGPL-3.0<br><sub>AGPL-3.0：分发修改版或作为网络服务提供时可能触发源代码披露等义务，使用前请自行评估。翻译服务与模型另有条款。</sub> | `reviewed`<br>★ 已收藏 |
 
 ### 材料、化学与晶体学
@@ -66,6 +69,7 @@
 | **[JADE Research MCP](https://github.com/bojinLi/jade-research-mcp)**<br>连接本机 MDI JADE 9，执行界面控制、可复现粉末 XRD 分析、峰拟合、晶粒/晶格计算及 CIF 候选对比。<br><sub>Python · stdio · [commit `1336686`](https://github.com/bojinLi/jade-research-mcp/commit/13366860a5de66648a11a257d34299bd9986e30f)</sub> | `.\install.ps1` | Windows；Python 3.11+；界面控制需已合法安装的 MDI JADE 9 与已解锁桌面。<br>需配置 JADE_EXE；独立 xrd_* 引擎与 JADE 内部计算不是同一实现，部分分析功能受授权和数据库限制。 | MIT<br><sub>仅覆盖桥接程序原创代码；JADE、ICDD/ICSD 数据库、厂商样例与依赖不在授权范围内。</sub> | `reviewed`<br>★ 已收藏 |
 | **[Materials Project MCP](https://github.com/benedictdebrah/materials-project-mcp)**<br>通过 Materials Project API 检索材料，获取晶体结构、能带、态密度、声子谱、衍射和热力学稳定性等数据。<br><sub>Python / Jupyter Notebook · stdio · [commit `1aa401d`](https://github.com/benedictdebrah/materials-project-mcp/commit/1aa401d85aca9a61192283bc6e2ea61d4bd8c4d0)</sub> | `docker pull benedict2002/materials-project-mcp` | 需要 Materials Project API key；Docker Desktop，或 Python 3.12+ 与 uv。<br>社区项目，仅初步登记。README 的克隆 URL 和 issue 链接仍是占位符，并依赖第三方 Docker 镜像；使用前请审查代码或镜像，并遵守 Materials Project 条款。 | MIT | `listed`<br>补充推荐 |
 | **[Origin Pro MCP Skill Package](https://github.com/leima-max/origin-pro-mcp-skill)**<br>通过 COM 自动化控制 OriginLab Origin Pro 的 MCP 服务器与技能包：读写工作表、导入 CSV、绘图与出版级样式、曲线拟合及导出图片。<br><sub>Python · stdio · [commit `ff64b12`](https://github.com/leima-max/origin-pro-mcp-skill/commit/ff64b124e66e9793ff2e8945070ab651888a4e02)</sub> | `origin-pro-mcp` | Windows；Origin Pro 2020+（需自行授权）；Python 3.10+（Windows Python）；先启动 Origin，再通过 pip install -e . 安装，入口为 origin-pro-mcp。<br>依赖 Origin 的 Windows COM 自动化；Origin 的阻塞对话框可能让 MCP 调用等待或超时；自动化会修改 Origin 项目，操作前请保存或备份；仓库还包含 Codex/Claude 风格的技能说明。 | MIT | `reviewed`<br>★ 已收藏 |
+| **[MS-MCP](https://github.com/shenghhe-svg/shengh_he)**<br>通过 MaterialsScript 从外部控制 BIOVIA Materials Studio 的 MCP 服务器：分子与晶体建模、Forcite、CASTEP、DMol3、XRD 模拟和结构导入等。<br><sub>JavaScript / MaterialsScript · stdio · [commit `4f223ab`](https://github.com/shenghhe-svg/shengh_he/commit/4f223ab18407499419cd039ac29bda78298340aa)</sub> | `node ./src/index.js` | Windows；BIOVIA Materials Studio（含 MaterialsScript）和 Node.js 20+；项目位于上游 MS-MCP 分支的 MS-MCP 1.0/ 子目录，先运行 npm install。<br>会生成脚本/结构并可能启动 Forcite、CASTEP、DMol3 等计算，消耗算力和许可证；先在测试项目和 dry-run 中验证；部分工具可执行任意 MaterialsScript，注意权限与备份。 | MIT<br><sub>MIT LICENSE 位于 MS-MCP 分支的 MS-MCP 1.0/ 子目录；默认 main 分支不含该项目，GitHub 自动许可证识别可能显示为无。</sub> | `reviewed`<br>★ 已收藏 |
 | **[PubChem MCP Server](https://github.com/cyanheads/pubchem-mcp-server)**<br>查询 PubChem 化合物、性质、安全性、生物活性、交叉引用、3D 结构和药物相互作用；工具以只读为主。<br><sub>TypeScript · stdio / streamable-http · [commit `c5788fa`](https://github.com/cyanheads/pubchem-mcp-server/commit/c5788fac1dfda2a413add46500d419cb36101ba1)</sub> | `npx -y @cyanheads/pubchem-mcp-server@latest` | Node.js 24+ 或 Bun 1.4.4+；无需 API key；也可连接项目作者运营的公开托管端点。<br>需要网络访问 PubChem；公开托管实例是第三方服务，敏感查询优先本地运行；请核对 PubChem 数据使用条款。 | Apache-2.0<br><sub>代码为 Apache-2.0；PubChem 数据与服务另受其自身条款约束。</sub> | `reviewed`<br>补充推荐 |
 | **[ChEMBL MCP Server](https://github.com/cyanheads/chembl-mcp-server)**<br>访问 ChEMBL 化合物、靶点、生物活性、药物与文献数据，支持结构检索和基于 DuckDB 的生物活性数据分析。<br><sub>TypeScript · stdio / streamable-http · [commit `0de28ea`](https://github.com/cyanheads/chembl-mcp-server/commit/0de28eabc2179dcabbe5478ab92f032314da1123)</sub> | `npx -y @cyanheads/chembl-mcp-server@latest` | Node.js 24+ 或 Bun 1.4.4+；无需 API key；部分大结果集会使用 DuckDB 暂存数据。<br>使用 ChEMBL 数据须遵守 CC BY-SA 3.0 的署名与相同方式共享要求；公开托管实例是第三方服务，敏感查询优先本地运行。 | Apache-2.0<br><sub>代码为 Apache-2.0；ChEMBL 上游数据另有 CC BY-SA 3.0 的署名与相同方式共享要求。</sub> | `reviewed`<br>补充推荐 |
 

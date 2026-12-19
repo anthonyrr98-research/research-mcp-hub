@@ -38,7 +38,7 @@
 | `license_notes`（可选） | 许可证边界、组件差异或上游数据的使用条件。重要限制不要只放在 README 里。 |
 | `transports` | `stdio`、`streamable-http`、`sse` 的非空子集。 |
 | `status` | `listed`、`reviewed` 或 `tested`。 |
-| `provenance` | `starred`（维护者的 GitHub Star 快照）或 `editor-picked`（补充推荐）。贡献者新增项目默认填 `editor-picked`；只有维护者能根据可核对的 Star 记录标记 `starred`。 |
+| `provenance` | `starred`（维护者的 GitHub Star 快照）、`local`（维护者本机审计发现）或 `editor-picked`（补充推荐）。贡献者新增项目默认填 `editor-picked`；只有维护者能根据可核对的 Star 记录或本机审计标记 `starred` / `local`。 |
 | `starred_at`（`starred` 必填） | GitHub Star 时间，带时区的 ISO 8601 时间戳；`editor-picked` 条目不得填写。 |
 | `upstream_commit` | 本次核对的上游提交，40 位小写 SHA。 |
 | `upstream_commit_at` | 该提交时间，带时区的 ISO 8601 时间戳。 |
@@ -51,6 +51,8 @@
 
 `status` 表示核验程度，`provenance` 表示条目的收藏来源，两者独立。`★ 已收藏` 只说明上游出现在维护者的
 Star 快照中，不表示已经人工核对；被取消 Star 的项目应在下次审计时改为 `editor-picked` 并删除 `starred_at`。
+`local` 只说明在维护者本机的只读审计中发现了该项目，不说明它当前正在运行；同一条目只记一个主来源，
+同时有多个来源时优先 `starred`，其次 `local`。
 维护方法与当前结论见 [docs/STAR_AUDIT.md](docs/STAR_AUDIT.md)。
 
 ## 纠正与移除

@@ -34,9 +34,10 @@ CATEGORY_DESCRIPTIONS = {
 }
 
 STATUSES = ("listed", "reviewed", "tested")
-PROVENANCES = ("starred", "editor-picked")
+PROVENANCES = ("starred", "local", "editor-picked")
 PROVENANCE_LABELS = {
     "starred": "★ 已收藏",
+    "local": "本机发现",
     "editor-picked": "补充推荐",
 }
 TRANSPORTS = ("stdio", "streamable-http", "sse")

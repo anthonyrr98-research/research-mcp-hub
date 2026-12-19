@@ -113,6 +113,26 @@ cautions = "插件会访问个人 Zotero 库，写入类工具可在首选项禁
 tags = ["literature", "zotero", "citations", "plugin", "streamable-http"]
 
 [[servers]]
+id = "llm-for-zotero"
+name = "LLM-for-Zotero"
+upstream = "https://github.com/yilewang/llm-for-zotero"
+category = "literature"
+summary = "运行在 Zotero 内的研究助手，可通过本地 MCP 端点接入 Codex 等客户端，支持文献问答、总结、笔记、多文献比较及 Agent/Skills 工作流。"
+language = "TypeScript"
+licenses = ["AGPL-3.0"]
+license_notes = "AGPL-3.0；修改后分发或作为网络服务提供时需评估相应义务；模型与外部数据源另有条款。"
+transports = ["streamable-http"]
+status = "reviewed"
+provenance = "local"
+upstream_commit = "1419ce62c9817300a48f20faffadf71718236d11"
+upstream_commit_at = "2026-12-19T08:55:33Z"
+checked_at = "2026-12-20"
+quickstart = "Zotero 设置 → llm-for-zotero → Agent → 启用 Codex 集成"
+requirements = "Zotero 7+ 与 LLM-for-Zotero 插件；需配置模型/Agent；Zotero 运行时由插件在本地 127.0.0.1:23119 提供 /llm-for-zotero/mcp 端点。"
+cautions = "它主要是 Zotero 内的研究 Agent，MCP 是供 Codex 等客户端的集成入口，不是独立服务器；文献与 PDF 内容会发送给所配置的模型或工具，注意隐私与权限。"
+tags = ["literature", "zotero", "research-agent", "agent", "agpl"]
+
+[[servers]]
 id = "pdfmathtranslate"
 name = "PDFMathTranslate"
 upstream = "https://github.com/PDFMathTranslate/PDFMathTranslate"
@@ -171,6 +191,27 @@ quickstart = "origin-pro-mcp"
 requirements = "Windows；Origin Pro 2020+（需自行授权）；Python 3.10+（Windows Python）；先启动 Origin，再通过 pip install -e . 安装，入口为 origin-pro-mcp。"
 cautions = "依赖 Origin 的 Windows COM 自动化；Origin 的阻塞对话框可能让 MCP 调用等待或超时；自动化会修改 Origin 项目，操作前请保存或备份；仓库还包含 Codex/Claude 风格的技能说明。"
 tags = ["materials", "originpro", "figures", "curve-fitting", "windows", "desktop-automation"]
+
+[[servers]]
+id = "ms-mcp"
+name = "MS-MCP"
+upstream = "https://github.com/shenghhe-svg/shengh_he"
+category = "materials-and-chemistry"
+summary = "通过 MaterialsScript 从外部控制 BIOVIA Materials Studio 的 MCP 服务器：分子与晶体建模、Forcite、CASTEP、DMol3、XRD 模拟和结构导入等。"
+language = "JavaScript / MaterialsScript"
+licenses = ["MIT"]
+license_notes = "MIT LICENSE 位于 MS-MCP 分支的 MS-MCP 1.0/ 子目录；默认 main 分支不含该项目，GitHub 自动许可证识别可能显示为无。"
+transports = ["stdio"]
+status = "reviewed"
+provenance = "starred"
+starred_at = "2026-06-19T07:36:59Z"
+upstream_commit = "4f223ab18407499419cd039ac29bda78298340aa"
+upstream_commit_at = "2026-05-28T09:33:16Z"
+checked_at = "2026-12-20"
+quickstart = "node ./src/index.js"
+requirements = "Windows；BIOVIA Materials Studio（含 MaterialsScript）和 Node.js 20+；项目位于上游 MS-MCP 分支的 MS-MCP 1.0/ 子目录，先运行 npm install。"
+cautions = "会生成脚本/结构并可能启动 Forcite、CASTEP、DMol3 等计算，消耗算力和许可证；先在测试项目和 dry-run 中验证；部分工具可执行任意 MaterialsScript，注意权限与备份。"
+tags = ["materials", "materials-studio", "dft", "forcite", "castep", "windows"]
 
 [[servers]]
 id = "pubchem-mcp-server"

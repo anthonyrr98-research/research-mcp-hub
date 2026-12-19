@@ -195,7 +195,7 @@ def validate_document(document: dict) -> list[str]:
                 errors.append(
                     f"{label}: provenance 'starred' requires starred_at as an ISO timestamp with timezone"
                 )
-        elif server.get("provenance") == "editor-picked" and "starred_at" in server:
+        elif server.get("provenance") != "starred" and "starred_at" in server:
             errors.append(f"{label}: starred_at is only allowed when provenance is 'starred'")
 
         if server.get("status") == "tested":

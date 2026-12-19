@@ -41,11 +41,15 @@ Research MCP Hub 是一个**可追溯的科研 MCP 目录**，不是全网 MCP �
 
 - `provenance = "starred"` 表示收录时该上游位于维护者 Anthonyrr98 的 GitHub Star 列表。
   `starred_at` 记录 GitHub 返回的 Star 时间；它回答“是否在收藏里”，**不说明核验状态、使用经历或质量**。
+- `provenance = "local"` 表示维护者在本机只读审计中发现了该上游：可能已配置在某个 MCP 客户端、
+  已安装或只是本地克隆。它不保证当前正在运行或已被实际调用；公开仓库只保留上游条目，
+  不记录本机路径、凭据、端口授权或完整配置。
 - `provenance = "editor-picked"` 表示维护者按本规则的科研相关性和可追溯标准额外筛选，不在该 Star 快照中。
   它只表示编辑推荐，不代表收藏、背书或实际使用。
+- 每个条目只记一个主来源；同时满足多项时按 `starred`、`local`、`editor-picked` 的顺序取第一个。
 - 来源是注明日期的快照，不随 GitHub 上的 Star 状态自动变化。取消 Star 后，下次审计应将 `starred` 改为
-  `editor-picked` 并删除 `starred_at`；新增收藏则补充对应时间。
-- 当前快照的扫描范围、方法、纳入与排除记录见 [STAR_AUDIT.md](STAR_AUDIT.md)。
+  下一个适用来源并删除 `starred_at`；新增收藏则补充对应时间。
+- 当前 Star 快照的扫描范围、方法、纳入与排除记录见 [STAR_AUDIT.md](STAR_AUDIT.md)。
 
 ## 许可证与归属
 

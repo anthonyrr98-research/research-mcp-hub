@@ -43,10 +43,12 @@ def _cell(value: object) -> str:
 def render_catalog(servers: list[dict]) -> str:
     """Return the generated Markdown between the README catalog markers."""
     latest_check = max(server["checked_at"] for server in servers)
-    starred_count = sum(server["provenance"] == "starred" for server in servers)
+    provenance_counts = "，".join(
+        f"{PROVENANCE_LABELS[provenance]} {sum(server['provenance'] == provenance for server in servers)} 条"
+        for provenance in PROVENANCE_LABELS
+    )
     lines = [
-        f"本快照最近核对日期：**{latest_check}**。共 {len(servers)} 条"
-        f"（★ 已收藏 {starred_count} 条，补充推荐 {len(servers) - starred_count} 条）；"
+        f"本快照最近核对日期：**{latest_check}**。共 {len(servers)} 条（{provenance_counts}）；"
         "每条固定到一个上游提交。",
         "",
         "> `reviewed` 表示已核对上游 README、许可证、限制与固定提交，**不表示本机运行验证或安全审计**；"
@@ -54,7 +56,8 @@ def render_catalog(servers: list[dict]) -> str:
         "详见[收录规则](docs/INCLUSION_POLICY.md)。",
         "",
         "> **来源**：`★ 已收藏` 表示收录时该上游位于维护者 Anthonyrr98 的 GitHub Star 列表；"
-        "`补充推荐` 表示按目录标准额外筛选，不代表维护者已 Star、使用或背书。"
+        "`本机发现` 表示在维护者本机审计中发现的项目（可能已配置或仅本地克隆，不代表当前一定在运行）；"
+        "`补充推荐` 表示按目录标准在线额外筛选，不代表维护者已 Star、使用或背书。"
         "审计方法见[收藏来源审计](docs/STAR_AUDIT.md)。",
         "",
     ]
