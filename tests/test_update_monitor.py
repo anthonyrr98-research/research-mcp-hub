@@ -49,7 +49,7 @@ class UpdateMonitorTests(unittest.TestCase):
                 "state": "up_to_date",
             },
         ]
-        report = render_report(results, datetime(2026, 12, 20, 4, 0, tzinfo=timezone.utc), "Anthonyrr98/research-mcp-hub")
+        report = render_report(results, datetime(2026, 12, 20, 4, 0, tzinfo=timezone.utc), "anthonyrr98-research/research-mcp-hub")
         self.assertIn(ISSUE_MARKER, report)
         self.assertIn("1 个上游有新提交", report)
         self.assertIn("Demo MCP", report)
@@ -73,7 +73,7 @@ class UpdateMonitorTests(unittest.TestCase):
                 }
             ],
             datetime(2026, 12, 20, tzinfo=timezone.utc),
-            "Anthonyrr98/research-mcp-hub",
+            "anthonyrr98-research/research-mcp-hub",
         )
         self.assertIn("0 个上游有新提交", report)
         self.assertIn("仍是各自跟踪上游分支的最新提交", report)
@@ -93,7 +93,7 @@ class UpdateMonitorTests(unittest.TestCase):
                 }
             ],
             datetime(2026, 12, 20, tzinfo=timezone.utc),
-            "Anthonyrr98/research-mcp-hub",
+            "anthonyrr98-research/research-mcp-hub",
         )
         self.assertIn("检查失败", report)
         self.assertIn("Broken MCP", report)

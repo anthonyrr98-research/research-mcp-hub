@@ -87,7 +87,7 @@ Research MCP Hub 是一个**可追溯的科研 MCP 目录**，不是全网 MCP �
 
 ## 长期可用性要求
 
-- 每个目录条目必须有维护者账号下的自有 fork（`mirror`）和固定提交源码快照（`snapshot`）。
+- 每个目录条目必须有组织 `anthonyrr98-research` 下的自有 fork（`mirror`）和固定提交源码快照（`snapshot`）。
   只放入口链接、或只收录到上游原始仓库的条目不再合格。
 - 自有镜像应 fork 自记录的 `upstream`，保留主仓库的 parent 关系，并能访问 `upstream_commit`；
   原始上游被删除时，公开 fork 仍作为独立副本保留。

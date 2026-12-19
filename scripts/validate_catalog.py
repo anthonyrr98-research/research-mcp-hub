@@ -159,8 +159,10 @@ def validate_document(document: dict) -> list[str]:
             if isinstance(mirror, str):
                 try:
                     mirror_owner, mirror_repo = upstream_repo(mirror)
-                    if mirror_owner != "Anthonyrr98":
-                        errors.append(f"{label}: mirror must be under the Anthonyrr98 GitHub account")
+                    if mirror_owner != "anthonyrr98-research":
+                        errors.append(
+                            f"{label}: mirror must be under the anthonyrr98-research GitHub organization"
+                        )
                     if isinstance(server_id, str) and mirror_repo != server_id:
                         errors.append(f"{label}: mirror repository name must equal id")
                 except ValueError as exc:
@@ -168,7 +170,7 @@ def validate_document(document: dict) -> list[str]:
 
             snapshot = server.get("snapshot")
             snapshot_prefix = (
-                "https://github.com/Anthonyrr98/research-mcp-archive/releases/download/"
+                "https://github.com/anthonyrr98-research/research-mcp-archive/releases/download/"
             )
             if isinstance(snapshot, str) and not snapshot.startswith(snapshot_prefix):
                 errors.append(

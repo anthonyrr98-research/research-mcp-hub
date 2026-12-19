@@ -5,16 +5,17 @@
 ## 三层副本
 
 1. **上游原仓库**：项目名链接到的原始 GitHub 仓库，提供最新 README、Issue 和发布说明。
-2. **自有 fork 镜像**：`mirror` 字段，`https://github.com/Anthonyrr98/<id>`。fork 保留完整 Git 历史，
+2. **自有 fork 镜像**：`mirror` 字段，`https://github.com/anthonyrr98-research/<id>`。fork 保留完整 Git 历史，
    并与上游保持 GitHub fork 关系。GitHub 文档说明：删除公开仓库不会删除其公开 forks；
    有活跃的公开 fork 时会成为新的上游网络。因此上游账号误删公开仓库时通常仍可从自己的 fork 获取。
-3. **固定源码快照**：[research-mcp-archive](https://github.com/Anthonyrr98/research-mcp-archive) 的
+3. **固定源码快照**：[research-mcp-archive](https://github.com/anthonyrr98-research/research-mcp-archive) 的
    `snapshot-2026-12-20` Release。每个条目一个 `源码包`（GitHub codeload 对该 commit 生成的 tarball）、
    清单 `snapshots.toml`、`SHA256SUMS`，以及三个 Zotero 官方发布 XPI。快照不依赖上游仓库、分支或标签继续存在。
 
 维护者另外把整份快照、清单、校验文件复制到 OneDrive 目录和工作区暂存目录，作为不依赖 GitHub 的离线副本。
-所有自有镜像使用统一的 `research-mcp-mirror` / `research-mcp-hub` topics，描述中写明上游仓库与固定提交，
-主页指向本目录，便于在账号下识别和筛选。
+所有自有镜像位于 [anthonyrr98-research](https://github.com/anthonyrr98-research) 组织下，
+使用统一的 `research-mcp-mirror` / `research-mcp-hub` topics；描述中写明上游仓库与固定提交，
+主页指向本目录，便于在组织下识别和筛选。
 
 ## 不同故障下的可用性
 

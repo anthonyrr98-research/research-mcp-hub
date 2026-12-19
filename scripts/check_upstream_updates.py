@@ -383,7 +383,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--catalog", type=Path, default=CATALOG_PATH)
     parser.add_argument(
         "--repository",
-        default=os.environ.get("GITHUB_REPOSITORY", "Anthonyrr98/research-mcp-hub"),
+        default=os.environ.get("GITHUB_REPOSITORY", "anthonyrr98-research/research-mcp-hub"),
         help="owner/repo that owns the tracking Issue (default: GITHUB_REPOSITORY)",
     )
     parser.add_argument(
