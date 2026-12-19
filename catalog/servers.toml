@@ -8,6 +8,10 @@ schema_version = 1
 #   listed   - preliminary screening only; details may be incomplete
 #   reviewed - upstream README, license, pinned commit and constraints checked
 #   tested   - additionally executed and recorded by a maintainer
+#
+# Provenance:
+#   starred       - in the maintainer's GitHub Star snapshot; starred_at is recorded
+#   editor-picked - additionally selected for this catalog, not from that Star snapshot
 
 [[servers]]
 id = "jade-research-mcp"
@@ -20,6 +24,8 @@ licenses = ["MIT"]
 license_notes = "仅覆盖桥接程序原创代码；JADE、ICDD/ICSD 数据库、厂商样例与依赖不在授权范围内。"
 transports = ["stdio"]
 status = "reviewed"
+provenance = "starred"
+starred_at = "2026-11-29T17:10:40Z"
 upstream_commit = "13366860a5de66648a11a257d34299bd9986e30f"
 upstream_commit_at = "2026-11-06T01:18:53Z"
 checked_at = "2026-12-20"
@@ -38,6 +44,7 @@ language = "Python"
 licenses = ["MIT"]
 transports = ["stdio", "streamable-http", "sse"]
 status = "reviewed"
+provenance = "editor-picked"
 upstream_commit = "cab1b5cc276a0cd004a0044003926a6440088049"
 upstream_commit_at = "2026-10-02T06:16:38Z"
 checked_at = "2026-12-20"
@@ -56,6 +63,7 @@ language = "Python"
 licenses = ["Apache-2.0"]
 transports = ["stdio", "streamable-http"]
 status = "reviewed"
+provenance = "editor-picked"
 upstream_commit = "1ee85601ebd3f3889254cc82489e0ea1a74bf30a"
 upstream_commit_at = "2026-12-11T23:48:47Z"
 checked_at = "2026-12-20"
@@ -75,6 +83,7 @@ licenses = ["MIT", "AGPL-3.0-or-later"]
 license_notes = "MCP server 与 CLI 为 MIT；plugin/ 下的 Zotero Agent 插件为 AGPL-3.0-or-later；可选 pdf/semantic 依赖含 AGPL 的 PyMuPDF。"
 transports = ["stdio"]
 status = "reviewed"
+provenance = "editor-picked"
 upstream_commit = "9c67ea98631ccecb9090d048a8f91cbb1d6382b6"
 upstream_commit_at = "2026-12-11T03:43:18Z"
 checked_at = "2026-12-20"
@@ -82,6 +91,47 @@ quickstart = "uv tool install zotero-mcp-server"
 requirements = "Python 3.10+；需 Zotero 7+ 并开启本地 API（ZOTERO_LOCAL=true）；写入需单独授权。"
 cautions = "会读取个人文献库和 PDF；先备份，只对可信客户端授权，谨慎开启写入和可选依赖；安装后运行 zotero-mcp setup。"
 tags = ["literature", "zotero", "citations", "pdf", "local-first"]
+
+[[servers]]
+id = "zotero-mcp-plugin"
+name = "Zotero MCP Plugin"
+upstream = "https://github.com/cookjohn/zotero-mcp"
+category = "literature"
+summary = "以 Zotero 插件形式内置 MCP 服务器：通过 Streamable HTTP 检索文献库、批注与全文，管理条目、笔记、标签，并导出引文和参考文献。"
+language = "TypeScript"
+licenses = ["MIT"]
+transports = ["streamable-http"]
+status = "reviewed"
+provenance = "starred"
+starred_at = "2026-03-04T06:11:52Z"
+upstream_commit = "d123dce72cb3229b5b9b4ba145f48f2711af3319"
+upstream_commit_at = "2026-12-19T08:05:51Z"
+checked_at = "2026-12-20"
+quickstart = "在 Zotero「工具 → 插件」安装 Releases 的 .xpi"
+requirements = "Zotero 7+；安装插件后在首选项启用内置 MCP（默认 http://127.0.0.1:23120/mcp）；AI 客户端需支持 Streamable HTTP。"
+cautions = "插件会访问个人 Zotero 库，写入类工具可在首选项禁用；只监听本机，不要暴露到公网；仅支持 Streamable HTTP，部分引文导出需要 Better BibTeX。"
+tags = ["literature", "zotero", "citations", "plugin", "streamable-http"]
+
+[[servers]]
+id = "pdfmathtranslate"
+name = "PDFMathTranslate"
+upstream = "https://github.com/PDFMathTranslate/PDFMathTranslate"
+category = "literature"
+summary = "保留排版的科学论文 PDF 翻译工具，提供 `pdf2zh --mcp`（stdio）和 `--mcp --sse` 两种 MCP 模式；也支持 CLI、GUI、Docker 与 Zotero 集成。"
+language = "Python"
+licenses = ["AGPL-3.0"]
+license_notes = "AGPL-3.0：分发修改版或作为网络服务提供时可能触发源代码披露等义务，使用前请自行评估。翻译服务与模型另有条款。"
+transports = ["stdio", "sse"]
+status = "reviewed"
+provenance = "starred"
+starred_at = "2024-12-15T16:01:30Z"
+upstream_commit = "0256cfb15f184025c78cb64f615d6dc94665333a"
+upstream_commit_at = "2026-12-19T15:59:37Z"
+checked_at = "2026-12-20"
+quickstart = "pdf2zh --mcp"
+requirements = "先安装 PDFMathTranslate（README 推荐 uv tool install --python 3.12 pdf2zh，或用 pip）；按需配置翻译服务；MCP 通过命令行参数启用。"
+cautions = "这是带 MCP 模式的科研文档翻译应用，不是独立 MCP 服务器；翻译会把文档发送到所配置的翻译或模型服务，未发表论文等敏感材料应谨慎选择本地服务。"
+tags = ["literature", "translation", "pdf", "ocr", "agpl"]
 
 [[servers]]
 id = "materials-project-mcp"
@@ -93,6 +143,7 @@ language = "Python / Jupyter Notebook"
 licenses = ["MIT"]
 transports = ["stdio"]
 status = "listed"
+provenance = "editor-picked"
 upstream_commit = "1aa401d85aca9a61192283bc6e2ea61d4bd8c4d0"
 upstream_commit_at = "2026-05-20T18:52:12Z"
 checked_at = "2026-12-20"
@@ -100,6 +151,26 @@ quickstart = "docker pull benedict2002/materials-project-mcp"
 requirements = "需要 Materials Project API key；Docker Desktop，或 Python 3.12+ 与 uv。"
 cautions = "社区项目，仅初步登记。README 的克隆 URL 和 issue 链接仍是占位符，并依赖第三方 Docker 镜像；使用前请审查代码或镜像，并遵守 Materials Project 条款。"
 tags = ["materials", "band-structure", "phonons", "docker"]
+
+[[servers]]
+id = "origin-pro-mcp-skill"
+name = "Origin Pro MCP Skill Package"
+upstream = "https://github.com/leima-max/origin-pro-mcp-skill"
+category = "materials-and-chemistry"
+summary = "通过 COM 自动化控制 OriginLab Origin Pro 的 MCP 服务器与技能包：读写工作表、导入 CSV、绘图与出版级样式、曲线拟合及导出图片。"
+language = "Python"
+licenses = ["MIT"]
+transports = ["stdio"]
+status = "reviewed"
+provenance = "starred"
+starred_at = "2026-11-15T16:41:26Z"
+upstream_commit = "ff64b124e66e9793ff2e8945070ab651888a4e02"
+upstream_commit_at = "2026-05-15T17:08:56Z"
+checked_at = "2026-12-20"
+quickstart = "origin-pro-mcp"
+requirements = "Windows；Origin Pro 2020+（需自行授权）；Python 3.10+（Windows Python）；先启动 Origin，再通过 pip install -e . 安装，入口为 origin-pro-mcp。"
+cautions = "依赖 Origin 的 Windows COM 自动化；Origin 的阻塞对话框可能让 MCP 调用等待或超时；自动化会修改 Origin 项目，操作前请保存或备份；仓库还包含 Codex/Claude 风格的技能说明。"
+tags = ["materials", "originpro", "figures", "curve-fitting", "windows", "desktop-automation"]
 
 [[servers]]
 id = "pubchem-mcp-server"
@@ -112,6 +183,7 @@ licenses = ["Apache-2.0"]
 license_notes = "代码为 Apache-2.0；PubChem 数据与服务另受其自身条款约束。"
 transports = ["stdio", "streamable-http"]
 status = "reviewed"
+provenance = "editor-picked"
 upstream_commit = "c5788fac1dfda2a413add46500d419cb36101ba1"
 upstream_commit_at = "2026-12-15T07:21:19Z"
 checked_at = "2026-12-20"
@@ -131,6 +203,7 @@ licenses = ["Apache-2.0"]
 license_notes = "代码为 Apache-2.0；ChEMBL 上游数据另有 CC BY-SA 3.0 的署名与相同方式共享要求。"
 transports = ["stdio", "streamable-http"]
 status = "reviewed"
+provenance = "editor-picked"
 upstream_commit = "0de28eabc2179dcabbe5478ab92f032314da1123"
 upstream_commit_at = "2026-12-18T15:10:52Z"
 checked_at = "2026-12-20"
@@ -149,6 +222,7 @@ language = "Python"
 licenses = ["Apache-2.0"]
 transports = ["stdio", "streamable-http"]
 status = "reviewed"
+provenance = "editor-picked"
 upstream_commit = "81a86e8707150aaa904bb6468834373b85258e20"
 upstream_commit_at = "2026-11-15T21:53:12Z"
 checked_at = "2026-12-20"
@@ -167,6 +241,7 @@ language = "Python"
 licenses = ["MIT"]
 transports = ["stdio", "streamable-http", "sse"]
 status = "reviewed"
+provenance = "editor-picked"
 upstream_commit = "f3c63125e29954c20b3a81d1d5df70405ddf5896"
 upstream_commit_at = "2025-10-13T21:06:08Z"
 checked_at = "2026-12-20"
@@ -185,6 +260,7 @@ language = "Python"
 licenses = ["BSD-3-Clause"]
 transports = ["stdio", "streamable-http"]
 status = "reviewed"
+provenance = "editor-picked"
 upstream_commit = "205215c2be5390e40ba99b93ff726bf14c5ff32c"
 upstream_commit_at = "2026-12-16T05:24:07Z"
 checked_at = "2026-12-20"

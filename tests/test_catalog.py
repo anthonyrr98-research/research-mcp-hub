@@ -43,6 +43,21 @@ class CatalogTests(unittest.TestCase):
         errors = validate_document(broken)
         self.assertTrue(any("unknown field 'licence'" in error for error in errors))
 
+    def test_starred_entry_requires_starred_at(self) -> None:
+        broken = copy.deepcopy(self.document)
+        del broken["servers"][0]["starred_at"]
+        errors = validate_document(broken)
+        self.assertTrue(any("requires starred_at" in error for error in errors))
+
+    def test_editor_picked_entry_rejects_starred_at(self) -> None:
+        broken = copy.deepcopy(self.document)
+        target = next(
+            server for server in broken["servers"] if server["provenance"] == "editor-picked"
+        )
+        target["starred_at"] = "2026-01-01T00:00:00Z"
+        errors = validate_document(broken)
+        self.assertTrue(any("only allowed when provenance is 'starred'" in error for error in errors))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -17,6 +17,7 @@ try:
     from .catalog_common import (
         CATALOG_PATH,
         CATEGORY_ORDER,
+        PROVENANCES,
         STATUSES,
         TRANSPORTS,
         load_document,
@@ -26,6 +27,7 @@ except ImportError:  # Running as `python scripts/validate_catalog.py`.
     from catalog_common import (  # type: ignore[no-redef]
         CATALOG_PATH,
         CATEGORY_ORDER,
+        PROVENANCES,
         STATUSES,
         TRANSPORTS,
         load_document,
@@ -43,6 +45,7 @@ REQUIRED_FIELDS = (
     "licenses",
     "transports",
     "status",
+    "provenance",
     "upstream_commit",
     "upstream_commit_at",
     "checked_at",
@@ -53,11 +56,13 @@ REQUIRED_FIELDS = (
 )
 OPTIONAL_FIELDS = (
     "license_notes",
+    "starred_at",
     "tested_at",
     "tested_environment",
     "test_notes",
 )
 HEX_SHA = re.compile(r"^[0-9a-f]{40}$")
+ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 TAG_RE = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 LICENSE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.+-]*$")
 
@@ -117,6 +122,8 @@ def validate_document(document: dict) -> list[str]:
 
         server_id = server.get("id")
         if isinstance(server_id, str):
+            if not ID_RE.fullmatch(server_id):
+                errors.append(f"{label}: id must be a lowercase slug using letters, digits and hyphens")
             if server_id in seen_ids:
                 errors.append(f"{label}: duplicate id {server_id!r}")
             seen_ids.add(server_id)
@@ -132,16 +139,15 @@ def validate_document(document: dict) -> list[str]:
                 errors.append(f"{label}: duplicate upstream {upstream!r}")
             if isinstance(upstream, str):
                 seen_upstreams.add(upstream)
-            if server_id != repo.lower():
-                errors.append(f"{label}: id must equal the lowercase GitHub repository name {repo.lower()!r}")
         except ValueError as exc:
             errors.append(f"{label}: upstream: {exc}")
-            repo = ""
 
         if server.get("category") not in CATEGORY_ORDER:
             errors.append(f"{label}: category must be one of {', '.join(CATEGORY_ORDER)}")
         if server.get("status") not in STATUSES:
             errors.append(f"{label}: status must be one of {', '.join(STATUSES)}")
+        if server.get("provenance") not in PROVENANCES:
+            errors.append(f"{label}: provenance must be one of {', '.join(PROVENANCES)}")
 
         licenses = server.get("licenses")
         if not isinstance(licenses, list) or not licenses or not all(
@@ -179,6 +185,18 @@ def validate_document(document: dict) -> list[str]:
                 errors.append(f"{label}: upstream_commit_at is later than checked_at")
         except (KeyError, TypeError, ValueError):
             errors.append(f"{label}: upstream_commit_at must be an ISO timestamp with timezone")
+
+        if server.get("provenance") == "starred":
+            try:
+                starred_at = _iso_timestamp(server["starred_at"])
+                if checked_date is not None and starred_at.date() > checked_date:
+                    errors.append(f"{label}: starred_at is later than checked_at")
+            except (KeyError, TypeError, ValueError):
+                errors.append(
+                    f"{label}: provenance 'starred' requires starred_at as an ISO timestamp with timezone"
+                )
+        elif server.get("provenance") == "editor-picked" and "starred_at" in server:
+            errors.append(f"{label}: starred_at is only allowed when provenance is 'starred'")
 
         if server.get("status") == "tested":
             for field in ("tested_at", "tested_environment", "test_notes"):

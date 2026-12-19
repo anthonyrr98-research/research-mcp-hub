@@ -13,6 +13,7 @@ try:
         CATEGORY_DESCRIPTIONS,
         CATEGORY_LABELS,
         CATEGORY_ORDER,
+        PROVENANCE_LABELS,
         README_END,
         README_PATH,
         README_START,
@@ -25,6 +26,7 @@ except ImportError:  # Running as `python scripts/render_catalog.py`.
         CATEGORY_DESCRIPTIONS,
         CATEGORY_LABELS,
         CATEGORY_ORDER,
+        PROVENANCE_LABELS,
         README_END,
         README_PATH,
         README_START,
@@ -41,12 +43,19 @@ def _cell(value: object) -> str:
 def render_catalog(servers: list[dict]) -> str:
     """Return the generated Markdown between the README catalog markers."""
     latest_check = max(server["checked_at"] for server in servers)
+    starred_count = sum(server["provenance"] == "starred" for server in servers)
     lines = [
-        f"本快照最近核对日期：**{latest_check}**。共 {len(servers)} 条；每条固定到一个上游提交。",
+        f"本快照最近核对日期：**{latest_check}**。共 {len(servers)} 条"
+        f"（★ 已收藏 {starred_count} 条，补充推荐 {len(servers) - starred_count} 条）；"
+        "每条固定到一个上游提交。",
         "",
         "> `reviewed` 表示已核对上游 README、许可证、限制与固定提交，**不表示本机运行验证或安全审计**；"
         "`listed` 表示仅完成初步登记；`tested` 表示维护者实际执行并留有记录。"
         "详见[收录规则](docs/INCLUSION_POLICY.md)。",
+        "",
+        "> **来源**：`★ 已收藏` 表示收录时该上游位于维护者 Anthonyrr98 的 GitHub Star 列表；"
+        "`补充推荐` 表示按目录标准额外筛选，不代表维护者已 Star、使用或背书。"
+        "审计方法见[收藏来源审计](docs/STAR_AUDIT.md)。",
         "",
     ]
     for category in CATEGORY_ORDER:
@@ -59,7 +68,7 @@ def render_catalog(servers: list[dict]) -> str:
                 "",
                 CATEGORY_DESCRIPTIONS[category],
                 "",
-                "| 项目 | 快速入口 | 前置条件与注意 | 许可证 | 状态 |",
+                "| 项目 | 快速入口 | 前置条件与注意 | 许可证 | 核验 / 来源 |",
                 "|---|---|---|---|---|",
             ]
         )
@@ -78,7 +87,9 @@ def render_catalog(servers: list[dict]) -> str:
             license_cell = _cell(" / ".join(server["licenses"]))
             if server.get("license_notes"):
                 license_cell += f"<br><sub>{_cell(server['license_notes'])}</sub>"
-            status = f"`{server['status']}`"
+            status = (
+                f"`{server['status']}`<br>{PROVENANCE_LABELS[server['provenance']]}"
+            )
             lines.append(
                 f"| {project} | {quickstart} | {notes} | {license_cell} | {status} |"
             )

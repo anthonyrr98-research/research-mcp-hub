@@ -28,7 +28,7 @@
 
 | 字段 | 说明 |
 |---|---|
-| `id` | 上游 GitHub 仓库名的小写形式；例如仓库 `owner/Foo-MCP` 对应 `foo-mcp`。 |
+| `id` | 唯一的小写 slug，只含字母、数字和连字符。通常取上游仓库名；如果不同所有者有同名仓库，使用可区分的后缀，例如 `zotero-mcp-plugin`。 |
 | `name` | 上游项目的显示名。 |
 | `upstream` | 规范的上游地址：`https://github.com/<owner>/<repo>`；应指向主仓库而不是 fork。 |
 | `category` | `literature`、`materials-and-chemistry`、`life-sciences` 或 `data-and-computing`。 |
@@ -38,6 +38,8 @@
 | `license_notes`（可选） | 许可证边界、组件差异或上游数据的使用条件。重要限制不要只放在 README 里。 |
 | `transports` | `stdio`、`streamable-http`、`sse` 的非空子集。 |
 | `status` | `listed`、`reviewed` 或 `tested`。 |
+| `provenance` | `starred`（维护者的 GitHub Star 快照）或 `editor-picked`（补充推荐）。贡献者新增项目默认填 `editor-picked`；只有维护者能根据可核对的 Star 记录标记 `starred`。 |
+| `starred_at`（`starred` 必填） | GitHub Star 时间，带时区的 ISO 8601 时间戳；`editor-picked` 条目不得填写。 |
 | `upstream_commit` | 本次核对的上游提交，40 位小写 SHA。 |
 | `upstream_commit_at` | 该提交时间，带时区的 ISO 8601 时间戳。 |
 | `checked_at` | 本次核对日期，`YYYY-MM-DD`（Asia/Shanghai）。 |
@@ -46,6 +48,10 @@
 | `cautions` | 许可证之外的关键限制、法律/伦理/数据风险；没有已知限制也要简洁说明尚未验证。 |
 | `tags` | 小写、连字符组成的检索标签，例如 `["xrd", "materials", "windows"]`。 |
 | `tested_at`、`tested_environment`、`test_notes` | 仅 `status = "tested"` 时必填；记录日期、环境和测试结果。请另在 PR 中附证据。 |
+
+`status` 表示核验程度，`provenance` 表示条目的收藏来源，两者独立。`★ 已收藏` 只说明上游出现在维护者的
+Star 快照中，不表示已经人工核对；被取消 Star 的项目应在下次审计时改为 `editor-picked` 并删除 `starred_at`。
+维护方法与当前结论见 [docs/STAR_AUDIT.md](docs/STAR_AUDIT.md)。
 
 ## 纠正与移除
 
