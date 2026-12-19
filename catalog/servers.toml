@@ -1,0 +1,194 @@
+schema_version = 1
+
+# Canonical, machine-readable catalog. README.md is generated from this file.
+# Every reference is a link to the upstream project; no third-party source code
+# is stored in this repository.
+#
+# Status:
+#   listed   - preliminary screening only; details may be incomplete
+#   reviewed - upstream README, license, pinned commit and constraints checked
+#   tested   - additionally executed and recorded by a maintainer
+
+[[servers]]
+id = "jade-research-mcp"
+name = "JADE Research MCP"
+upstream = "https://github.com/bojinLi/jade-research-mcp"
+category = "materials-and-chemistry"
+summary = "连接本机 MDI JADE 9，执行界面控制、可复现粉末 XRD 分析、峰拟合、晶粒/晶格计算及 CIF 候选对比。"
+language = "Python"
+licenses = ["MIT"]
+license_notes = "仅覆盖桥接程序原创代码；JADE、ICDD/ICSD 数据库、厂商样例与依赖不在授权范围内。"
+transports = ["stdio"]
+status = "reviewed"
+upstream_commit = "13366860a5de66648a11a257d34299bd9986e30f"
+upstream_commit_at = "2026-11-06T01:18:53Z"
+checked_at = "2026-12-20"
+quickstart = '.\install.ps1'
+requirements = "Windows；Python 3.11+；界面控制需已合法安装的 MDI JADE 9 与已解锁桌面。"
+cautions = "需配置 JADE_EXE；独立 xrd_* 引擎与 JADE 内部计算不是同一实现，部分分析功能受授权和数据库限制。"
+tags = ["xrd", "materials", "windows", "desktop-automation"]
+
+[[servers]]
+id = "paper-search-mcp"
+name = "Paper Search MCP"
+upstream = "https://github.com/openags/paper-search-mcp"
+category = "literature"
+summary = "跨 arXiv、PubMed、bioRxiv、OpenAlex 等来源检索和下载学术论文，统一结果格式并提供开放获取回退。"
+language = "Python"
+licenses = ["MIT"]
+transports = ["stdio", "streamable-http", "sse"]
+status = "reviewed"
+upstream_commit = "cab1b5cc276a0cd004a0044003926a6440088049"
+upstream_commit_at = "2026-10-02T06:16:38Z"
+checked_at = "2026-12-20"
+quickstart = "uvx paper-search-mcp"
+requirements = "通过 uv 或 pip 运行；Unpaywall 等部分来源需邮箱或可选 API key，需遵守各来源的使用条款。"
+cautions = "包含可选的 Google Scholar 抓取与 Sci-Hub 回退；是否合法、是否符合机构政策和来源条款需自行确认。"
+tags = ["literature", "papers", "openalex", "pubmed", "arxiv"]
+
+[[servers]]
+id = "arxiv-mcp-server"
+name = "arxiv-mcp-server"
+upstream = "https://github.com/blazickjp/arxiv-mcp-server"
+category = "literature"
+summary = "面向 arXiv 的本地文献工作流：检索、下载、按节阅读原始 LaTeX、导出 BibTeX、主题追踪；论文保存在本地。"
+language = "Python"
+licenses = ["Apache-2.0"]
+transports = ["stdio", "streamable-http"]
+status = "reviewed"
+upstream_commit = "1ee85601ebd3f3889254cc82489e0ea1a74bf30a"
+upstream_commit_at = "2026-12-11T23:48:47Z"
+checked_at = "2026-12-20"
+quickstart = "uvx arxiv-mcp-server"
+requirements = "需 uv；论文默认保存在 ~/.arxiv-mcp-server/papers；PDF 转换和本地语义检索是可选依赖。"
+cautions = "请安装 PyPI 的 arxiv-mcp-server，不要安装同名 npm 包；论文文本是不可信外部内容，不能当作指令执行。"
+tags = ["literature", "arxiv", "latex", "bibtex"]
+
+[[servers]]
+id = "zotero-mcp"
+name = "Zotero MCP"
+upstream = "https://github.com/54yyyu/zotero-mcp"
+category = "literature"
+summary = "连接个人 Zotero 文献库：检索、阅读 PDF 与批注、语义检索，并可按授权添加和管理条目、集合与标签。"
+language = "Python"
+licenses = ["MIT", "AGPL-3.0-or-later"]
+license_notes = "MCP server 与 CLI 为 MIT；plugin/ 下的 Zotero Agent 插件为 AGPL-3.0-or-later；可选 pdf/semantic 依赖含 AGPL 的 PyMuPDF。"
+transports = ["stdio"]
+status = "reviewed"
+upstream_commit = "9c67ea98631ccecb9090d048a8f91cbb1d6382b6"
+upstream_commit_at = "2026-12-11T03:43:18Z"
+checked_at = "2026-12-20"
+quickstart = "uv tool install zotero-mcp-server"
+requirements = "Python 3.10+；需 Zotero 7+ 并开启本地 API（ZOTERO_LOCAL=true）；写入需单独授权。"
+cautions = "会读取个人文献库和 PDF；先备份，只对可信客户端授权，谨慎开启写入和可选依赖；安装后运行 zotero-mcp setup。"
+tags = ["literature", "zotero", "citations", "pdf", "local-first"]
+
+[[servers]]
+id = "materials-project-mcp"
+name = "Materials Project MCP"
+upstream = "https://github.com/benedictdebrah/materials-project-mcp"
+category = "materials-and-chemistry"
+summary = "通过 Materials Project API 检索材料，获取晶体结构、能带、态密度、声子谱、衍射和热力学稳定性等数据。"
+language = "Python / Jupyter Notebook"
+licenses = ["MIT"]
+transports = ["stdio"]
+status = "listed"
+upstream_commit = "1aa401d85aca9a61192283bc6e2ea61d4bd8c4d0"
+upstream_commit_at = "2026-05-20T18:52:12Z"
+checked_at = "2026-12-20"
+quickstart = "docker pull benedict2002/materials-project-mcp"
+requirements = "需要 Materials Project API key；Docker Desktop，或 Python 3.12+ 与 uv。"
+cautions = "社区项目，仅初步登记。README 的克隆 URL 和 issue 链接仍是占位符，并依赖第三方 Docker 镜像；使用前请审查代码或镜像，并遵守 Materials Project 条款。"
+tags = ["materials", "band-structure", "phonons", "docker"]
+
+[[servers]]
+id = "pubchem-mcp-server"
+name = "PubChem MCP Server"
+upstream = "https://github.com/cyanheads/pubchem-mcp-server"
+category = "materials-and-chemistry"
+summary = "查询 PubChem 化合物、性质、安全性、生物活性、交叉引用、3D 结构和药物相互作用；工具以只读为主。"
+language = "TypeScript"
+licenses = ["Apache-2.0"]
+license_notes = "代码为 Apache-2.0；PubChem 数据与服务另受其自身条款约束。"
+transports = ["stdio", "streamable-http"]
+status = "reviewed"
+upstream_commit = "c5788fac1dfda2a413add46500d419cb36101ba1"
+upstream_commit_at = "2026-12-15T07:21:19Z"
+checked_at = "2026-12-20"
+quickstart = "npx -y @cyanheads/pubchem-mcp-server@latest"
+requirements = "Node.js 24+ 或 Bun 1.4.4+；无需 API key；也可连接项目作者运营的公开托管端点。"
+cautions = "需要网络访问 PubChem；公开托管实例是第三方服务，敏感查询优先本地运行；请核对 PubChem 数据使用条款。"
+tags = ["chemistry", "pubchem", "compounds", "bioactivity"]
+
+[[servers]]
+id = "chembl-mcp-server"
+name = "ChEMBL MCP Server"
+upstream = "https://github.com/cyanheads/chembl-mcp-server"
+category = "materials-and-chemistry"
+summary = "访问 ChEMBL 化合物、靶点、生物活性、药物与文献数据，支持结构检索和基于 DuckDB 的生物活性数据分析。"
+language = "TypeScript"
+licenses = ["Apache-2.0"]
+license_notes = "代码为 Apache-2.0；ChEMBL 上游数据另有 CC BY-SA 3.0 的署名与相同方式共享要求。"
+transports = ["stdio", "streamable-http"]
+status = "reviewed"
+upstream_commit = "0de28eabc2179dcabbe5478ab92f032314da1123"
+upstream_commit_at = "2026-12-18T15:10:52Z"
+checked_at = "2026-12-20"
+quickstart = "npx -y @cyanheads/chembl-mcp-server@latest"
+requirements = "Node.js 24+ 或 Bun 1.4.4+；无需 API key；部分大结果集会使用 DuckDB 暂存数据。"
+cautions = "使用 ChEMBL 数据须遵守 CC BY-SA 3.0 的署名与相同方式共享要求；公开托管实例是第三方服务，敏感查询优先本地运行。"
+tags = ["chemistry", "chembl", "drug-discovery", "bioactivity"]
+
+[[servers]]
+id = "pdbe-mcp-servers"
+name = "PDBe MCP Servers"
+upstream = "https://github.com/PDBeurope/PDBe-MCP-Servers"
+category = "life-sciences"
+summary = "访问 PDBe/PDB 结构生物学数据：条目与实验信息、配体与结合位点、结构比较，以及部分客户端中的 Mol* 交互工作区。"
+language = "Python"
+licenses = ["Apache-2.0"]
+transports = ["stdio", "streamable-http"]
+status = "reviewed"
+upstream_commit = "81a86e8707150aaa904bb6468834373b85258e20"
+upstream_commit_at = "2026-11-15T21:53:12Z"
+checked_at = "2026-12-20"
+quickstart = "uvx pdbe-mcp-server"
+requirements = "Python 3.11+ 与 uv；图谱工具需要自建 PDBe-KB Neo4j 数据库，交互 Apps 需要支持 MCP Apps 的客户端。"
+cautions = "默认启动 all 汇总服务器；Graph 查询需要自行部署 Neo4j，PDBe 托管的远程 beta 服务接口可能变化。"
+tags = ["life-sciences", "structural-biology", "pdb", "pdbe", "proteins"]
+
+[[servers]]
+id = "gget-mcp"
+name = "gget-mcp"
+upstream = "https://github.com/longevity-genie/gget-mcp"
+category = "life-sciences"
+summary = "将 gget 生物信息学工具库封装为 MCP：基因与蛋白序列、BLAST、表达与富集分析、癌症突变、单细胞及结构查询。"
+language = "Python"
+licenses = ["MIT"]
+transports = ["stdio", "streamable-http", "sse"]
+status = "reviewed"
+upstream_commit = "f3c63125e29954c20b3a81d1d5df70405ddf5896"
+upstream_commit_at = "2025-10-13T21:06:08Z"
+checked_at = "2026-12-20"
+quickstart = "uvx gget-mcp stdio"
+requirements = "Python 3.10+，推荐使用 uv；多数工具依赖 gget 的外部数据库或 API 与网络。"
+cautions = "上游最近提交为 2025-10-13，使用前确认外部服务兼容性；各数据源可能有独立使用条款，部分测试依赖外部服务可用性。"
+tags = ["life-sciences", "bioinformatics", "genomics", "gget"]
+
+[[servers]]
+id = "jupyter-mcp-server"
+name = "Jupyter MCP Server"
+upstream = "https://github.com/datalayer/jupyter-mcp-server"
+category = "data-and-computing"
+summary = "实时连接并管理 Jupyter Notebook：读取、编辑、执行单元，查看多模态输出，并支持本地或远程沙箱后端。"
+language = "Python"
+licenses = ["BSD-3-Clause"]
+transports = ["stdio", "streamable-http"]
+status = "reviewed"
+upstream_commit = "205215c2be5390e40ba99b93ff726bf14c5ff32c"
+upstream_commit_at = "2026-12-16T05:24:07Z"
+checked_at = "2026-12-20"
+quickstart = "uvx jupyter-mcp-server@latest"
+requirements = "需要可用的 JupyterLab（含 jupyter-collaboration 与 ipykernel）以及 uv 或 Docker；配置 JUPYTER_URL、JUPYTER_TOKEN 等变量。"
+cautions = "可在内核中执行任意代码；仅在隔离环境和可信 notebook 中使用，限制 token 权限与网络暴露，避免连接不可信服务器。"
+tags = ["data-analysis", "jupyter", "notebooks", "code-execution"]
