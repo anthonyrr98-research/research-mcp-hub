@@ -32,6 +32,8 @@
 
 归档快照不随上游更新，也不会被自动执行；恢复和校验见[长期可用性说明](docs/DURABILITY.md)。
 维护者还在 OneDrive 和工作区保留了同一批快照与校验值的离线副本。
+全部自有镜像都带有 `research-mcp-mirror` 与 `research-mcp-hub` topics，仓库描述标明上游与固定提交，
+主页统一指向本目录；可在 GitHub 按这些 topics 查看全部镜像。
 
 每周一 UTC 03:41（北京时间 11:41），[上游更新检查工作流](.github/workflows/check-upstream-updates.yml)
 会对比每个 `upstream_ref` 分支的最新提交与目录固定提交。发现新提交时，它会创建或更新带

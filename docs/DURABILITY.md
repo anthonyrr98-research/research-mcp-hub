@@ -13,6 +13,8 @@
    清单 `snapshots.toml`、`SHA256SUMS`，以及三个 Zotero 官方发布 XPI。快照不依赖上游仓库、分支或标签继续存在。
 
 维护者另外把整份快照、清单、校验文件复制到 OneDrive 目录和工作区暂存目录，作为不依赖 GitHub 的离线副本。
+所有自有镜像使用统一的 `research-mcp-mirror` / `research-mcp-hub` topics，描述中写明上游仓库与固定提交，
+主页指向本目录，便于在账号下识别和筛选。
 
 ## 不同故障下的可用性
 
